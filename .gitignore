@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.zip
+logs/
+memory/
+eval/groq_results.json
+
+.clean_clone_failure_*
