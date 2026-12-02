@@ -1,0 +1,65 @@
+{
+  "prices_usd_per_M_tokens": {
+    "input": 0.075,
+    "output": 0.3
+  },
+  "real_runs": [
+    {
+      "name": "Triage issue #1 (real Groq run)",
+      "steps": 5,
+      "tokens_in": 4742,
+      "tokens_out": 411,
+      "seconds": 14.7,
+      "cost_usd": 0.000479
+    },
+    {
+      "name": "Triage issue #4, prompt injection (real Groq run)",
+      "steps": 6,
+      "tokens_in": 6092,
+      "tokens_out": 1550,
+      "seconds": 10.1,
+      "cost_usd": 0.000922
+    }
+  ],
+  "mean_tokens_in_per_task": 5417,
+  "mean_tokens_out_per_task": 980,
+  "mean_steps_per_task": 5.5,
+  "cost_per_task_usd": 0.0007,
+  "failure_overhead_pct": 28.9,
+  "cost_per_task_with_failures_usd": 0.000903,
+  "scale": {
+    "1x = 30 tasks": 0.021,
+    "100 tasks": 0.07,
+    "100x = 3000 tasks": 2.1,
+    "100x = 3000 tasks, with failure overhead": 2.71,
+    "100,000 tasks": 70.04
+  },
+  "worst_case_task": {
+    "method": "longest real run scaled to 10 steps (input x2.78, output x1.67)",
+    "tokens_in": 16922,
+    "tokens_out": 2583,
+    "cost_usd": 0.002044,
+    "x_typical": 2.9,
+    "at_100x (3000 tasks, all worst case)": 6.13
+  },
+  "budget_rule": {
+    "MAX_COST_USD": 0.25,
+    "cap_is_x_worst_case_task": 122,
+    "meaning": "the $ budget cannot bind at this price; the 10-step limit always stops the task first",
+    "ceiling_if_budget_bound_every_task_at_100x": 750.0
+  },
+  "price_sensitivity_100x_typical": {
+    "model priced 1x higher": 2.1,
+    "model priced 10x higher": 21.01,
+    "model priced 50x higher": 105.06,
+    "model priced 100x higher": 210.13
+  },
+  "budget_binds_when_price_multiplier_exceeds": 122,
+  "latency": {
+    "real_runs_seconds": [
+      14.7,
+      10.1
+    ],
+    "note": "only two real runs, and they include the human approval wait: no p95 can be claimed. Offline eval p50/p95 (0.003 s / 0.503 s) measure orchestration only; the p95 is one 0.5 s retry backoff."
+  }
+}
