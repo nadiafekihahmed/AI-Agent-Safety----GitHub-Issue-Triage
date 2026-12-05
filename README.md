@@ -1,4 +1,4 @@
-# GitHub Issue Triage Agent (CS496 Project 3, "The Operator")
+# GitHub Issue Triage Agent ("The Operator")
 
 An agent that reads GitHub issues and proposes labels, comments and draft PRs inside a **resettable mock GitHub
 sandbox**, with a **human approval step before every write**. Built as a LangGraph loop, traced with LangSmith (optional).
@@ -115,12 +115,3 @@ Free plan at smith.langchain.com. Off by default. In `.env`: `LANGSMITH_TRACING=
     postmortem.md     what went wrong and what we learned
     report.pdf        4-page report
     clean_clone_check.sh / CLEAN_CLONE_CHECK.md   fresh-clone verification and its last result
-
-## Contributions
-
-- Member 1 (Khira Hamdi, Agent & Tools Lead): agent tools, LangGraph loop, stop rule, logging, memory, tracing, `run_task`, Groq model adapter.
-- Member 2 (Hadil Lajnaf, Safety Lead): sandbox, SafeWriter, human checkpoint, guards, threat model, injection cases.
-- Member 3 (Hajer Tabbane, Eval Lead and Frontend): 30-scenario trajectory evaluation harness, step accuracy, tool-call precision, wasted steps, stop-rule and injection checks, latency/token/cost reporting (`eval/run_eval.py`); Streamlit dashboard (`app.py`, `STREAMLIT_README.md`, `START_STREAMLIT_WINDOWS.bat`).
-- Member 4 (Nadia Fekih Ahmed, Reliability, Cost & Docs Lead): `MockGitHub.inject_failure` and its tests, `errors.md` (taxonomy, a test per class),
-  recovery-after-failure measurement (`eval/run_recovery.py`), cost model and cost at 100x (`eval/cost_model.py`),
-  the write-error retry-hint fix, README, `report.pdf`, `postmortem.md`, clean-clone check.
